@@ -1,10 +1,11 @@
+import {rtfToText} from './rtf.mjs';
 import {previewType} from './preview.mjs';
 import {decodeTnef,makeZip,LIMIT,safeName} from './decoder.mjs';
 const $=id=>document.getElementById(id);let files=[],generation=0;const format=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 let thumbnailUrls=[];let previewUrl;function closePreview(){if($('viewer').open)$('viewer').close();if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('preview-content').replaceChildren();}
 $('close-preview').onclick=closePreview;$('viewer').addEventListener('close',()=>{if($('viewer').open)return;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('preview-content').replaceChildren();});
-function preview(f,type){closePreview();$('preview-title').textContent=f.name;const el=document.createElement(type==='text'?'pre':'img');if(type==='text')el.textContent=new TextDecoder().decode(f.data.subarray(0,100000));else{previewUrl=URL.createObjectURL(new Blob([f.data],{type}));el.src=previewUrl;el.alt=f.name;} $('preview-content').append(el);$('viewer').showModal();}
+function preview(f,type){closePreview();$('preview-title').textContent=f.name;const el=document.createElement(type==='text'?'pre':'img');if(type==='text'){try{el.textContent=f.name.toLowerCase().endsWith('.rtf')?rtfToText(f.data):new TextDecoder().decode(f.data.subarray(0,100000));}catch{el.textContent='Readable RTF preview unavailable. Download the original file.';}}else{previewUrl=URL.createObjectURL(new Blob([f.data],{type}));el.src=previewUrl;el.alt=f.name;} $('preview-content').append(el);$('viewer').showModal();}
 function clear(){closePreview();for(const u of thumbnailUrls)URL.revokeObjectURL(u);thumbnailUrls=[];files=[];$('rows').replaceChildren();$('warnings').replaceChildren();$('warnings').hidden=true;$('body').textContent='';$('body').hidden=true;$('subject').textContent='';$('results').hidden=true;$('zip').disabled=true;$('status').textContent='';$('status').className='';}
 async function open(inputs){
  const list=Array.from(inputs);if(!list.length)return;const token=++generation;clear();$('drop').hidden=false;

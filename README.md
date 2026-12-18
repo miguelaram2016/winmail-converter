@@ -18,6 +18,10 @@ Import this repository into Vercel as a static/Other project, with no build or i
 
 Standard TNEF attributes; common MAPI properties including Unicode filenames, binary payloads, subject, text and HTML bodies; checksums, safe unique names, 50 MiB limit, up to 500 files, individual downloads and uncompressed ZIP. HTML is not previewed or executed by the app. This is not a malware scanner. Opening downloaded HTML or other files can execute active content or load remote resources.
 
+## Preview release
+
+Includes batch conversion (20 inputs, 50 MiB per file, 100 MiB total), image thumbnails and enlarged raster previews, text/source previews, and compressed RTF recovery (LZFu/MELA, limited to 8 MiB per message). RTF is downloadable in its original decoded form; the plain-text preview is best effort and does not reproduce layout or embedded objects.
+
 ## Known limitations
 
-Initial implementation, not a full MAPI/TNEF implementation: compressed RTF bodies, OLE, embedded messages, and some legacy code pages are not decoded. Unrecognized MAPI property types may prevent subsequent properties within the same attribute from being read; a warning is returned. Strict checksum validation rejects damaged input. No real-world Outlook fixture has been tested yet. Test files are synthetic and contain no client data. ZIP is stored without compression. Browser compatibility and production hosting are not yet verified. No license has been selected.
+Initial implementation, not a full MAPI/TNEF implementation: OLE, embedded messages, and some legacy code pages are not decoded. Unrecognized MAPI property types may prevent subsequent properties within the same attribute from being read; a warning is returned. Strict checksum validation rejects damaged input. No real-world Outlook fixture has been tested yet. Test files are synthetic and contain no client data. ZIP is stored without compression. Browser compatibility and production hosting are not yet verified. No license has been selected.
